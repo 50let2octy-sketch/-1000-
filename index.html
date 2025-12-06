@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1000 Рецептов</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍳</text></svg>">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#D35400">
+    <meta name="description" content="Более 1000 рецептов для дома и приготовления на открытом огне">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="1000 Рецептов">
+    <link rel="apple-touch-icon" href="https://img.icons8.com/color/192/000000/restaurant.png">
+</head>
+<body>
+    <!-- Модальное окно поиска -->
+    <div id="search-modal" class="modal">
+        <div class="modal-content">
+            <div class="search-header">
+                <i class="fas fa-search"></i>
+                <input type="text" id="search-input" placeholder="Поиск рецептов..." autocomplete="off">
+                <button class="close-modal" onclick="closeSearch()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div id="search-history" class="search-history"></div>
+            
+            <div id="search-results" class="search-results">
+                <div class="no-results">
+                    <i class="fas fa-search"></i>
+                    <h3>Начните поиск</h3>
+                    <p>Введите название рецепта, ингредиент или тег</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Верхняя навигация -->
+    <div class="top-nav">
+        <button id="back-btn" class="back-btn" onclick="goBack()" style="display: none;">
+            <i class="fas fa-arrow-left"></i>
+        </button>
+        
+        <h1 id="current-screen-title">1000 Рецептов</h1>
+        
+        <button class="search-btn" onclick="showSearch()">
+            <i class="fas fa-search"></i>
+        </button>
+    </div>
+
+    <!-- Основной контейнер -->
+    <div class="main-content">
+        <!-- Главный экран -->
+        <div id="home-screen" class="screen active">
+            <div class="container">
+                <!-- Рецепт дня -->
+                <section class="section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-crown"></i> Рецепт дня</h2>
+                    </div>
+                    <div id="recipe-of-the-day" class="recipe-of-the-day">
+                        <!-- Загружается через JS -->
+                    </div>
+                </section>
+
+                <!-- Быстрые рецепты -->
+                <section class="section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-bolt"></i> Быстрые рецепты</h2>
+                    </div>
+                    <div id="quick-recipes" class="quick-recipes-grid">
+                        <!-- Загружается через JS -->
+                    </div>
+                </section>
+
+                <!-- Статистика -->
+                <section class="section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-chart-bar"></i> Статистика</h2>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <i class="fas fa-utensils"></i>
+                            <h3 id="total-recipes">0</h3>
+                            <p>Всего рецептов</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-fire"></i>
+                            <h3 id="outdoor-recipes-count">0</h3>
+                            <p>На огне</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-flag"></i>
+                            <h3 id="cuisines-count">0</h3>
+                            <p>Кухонь мира</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-clock"></i>
+                            <h3 id="quick-recipes-count">0</h3>
+                            <p>Быстрых</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Рекомендуемые рецепты -->
+                <section class="section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-star"></i> Рекомендуем попробовать</h2>
+                    </div>
+                    <div id="featured-recipes" class="featured-recipes-grid">
+                        <!-- Загружается через JS -->
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- Категории -->
+        <div id="categories-screen" class="screen">
+            <div class="container">
+                <h1 class="screen-title"><i class="fas fa-layer-group"></i> Категории</h1>
+                <p class="screen-description">Выберите категорию рецептов</p>
+                <div class="categories-grid">
+                    <!-- Загружается через JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- На огне -->
+        <div id="outdoor-screen" class="screen">
+            <div class="container">
+                <h1 class="screen-title"><i class="fas fa-fire"></i> На огне</h1>
+                <p class="screen-description">Рецепты для гриля, барбекю и костра</p>
+                
+                <!-- Вкладки -->
+                <div class="outdoor-tabs">
+                    <button class="tab-btn active" onclick="showOutdoorTab('all')">Все</button>
+                    <button class="tab-btn" onclick="showOutdoorTab('shashlik')">Шашлык</button>
+                    <button class="tab-btn" onclick="showOutdoorTab('barbecue')">Барбекю</button>
+                    <button class="tab-btn" onclick="showOutdoorTab('grill')">Гриль</button>
+                    <button class="tab-btn" onclick="showOutdoorTab('soups_outdoor')">Супы на костре</button>
+                </div>
+
+                <div id="outdoor-recipes" class="recipes-grid">
+                    <!-- Загружается через JS -->
+                </div>
+
+                <button class="btn-primary load-more-btn" onclick="loadMoreOutdoorRecipes()">
+                    <i class="fas fa-plus"></i> Загрузить ещё
+                </button>
+            </div>
+        </div>
+
+        <!-- Кухни мира -->
+        <div id="cuisines-screen" class="screen">
+            <div class="container">
+                <h1 class="screen-title"><i class="fas fa-globe"></i> Кухни мира</h1>
+                <p class="screen-description">Рецепты разных стран и культур</p>
+                <div class="cuisines-grid">
+                    <!-- Загружается через JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Избранное -->
+        <div id="favorites-screen" class="screen">
+            <div class="container">
+                <h1 class="screen-title"><i class="fas fa-heart"></i> Избранное</h1>
+                <p class="screen-description">Ваши сохраненные рецепты</p>
+                
+                <div id="empty-favorites" class="empty-state">
+                    <i class="fas fa-heart"></i>
+                    <h3>Пока пусто</h3>
+                    <p>Добавляйте понравившиеся рецепты в избранное</p>
+                </div>
+
+                <div id="favorites-stats" class="stats-grid" style="display: none;">
+                    <div class="stat-card">
+                        <i class="fas fa-utensils"></i>
+                        <h3 id="favorites-total">0</h3>
+                        <p>Всего</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-fire"></i>
+                        <h3 id="favorites-outdoor">0</h3>
+                        <p>На огне</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-flag"></i>
+                        <h3 id="favorites-cuisines">0</h3>
+                        <p>Кухонь</p>
+                    </div>
+                </div>
+
+                <div id="favorites-list" class="recipes-grid">
+                    <!-- Загружается через JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Страница рецепта -->
+        <div id="recipe-screen" class="screen">
+            <div class="container">
+                <!-- Загружается через JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Нижняя навигация -->
+    <div class="bottom-nav">
+        <div class="nav-item active" onclick="showScreen('home')">
+            <i class="fas fa-home"></i>
+            <span>Главная</span>
+        </div>
+        <div class="nav-item" onclick="showScreen('categories')">
+            <i class="fas fa-layer-group"></i>
+            <span>Категории</span>
+        </div>
+        <div class="nav-item" onclick="showScreen('outdoor')">
+            <i class="fas fa-fire"></i>
+            <span>На огне</span>
+        </div>
+        <div class="nav-item" onclick="showScreen('cuisines')">
+            <i class="fas fa-globe"></i>
+            <span>Кухни</span>
+        </div>
+        <div class="nav-item" onclick="showScreen('favorites')">
+            <i class="fas fa-heart"></i>
+            <span>Избранное</span>
+        </div>
+    </div>
+
+    <!-- Скрипты -->
+    <script src="recipes-database.js"></script>
+    <script src="app.js"></script>
+    
+    <!-- Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('sw.js')
+                    .then(function(registration) {
+                        console.log('ServiceWorker зарегистрирован успешно: ', registration.scope);
+                    })
+                    .catch(function(error) {
+                        console.log('Ошибка регистрации ServiceWorker: ', error);
+                    });
+            });
+        }
+
+        // Инициализация приложения после загрузки DOM
+        document.addEventListener('DOMContentLoaded', function() {
+            // Проверяем, если есть параметры в URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const screenParam = urlParams.get('screen');
+            
+            if (screenParam) {
+                switch(screenParam) {
+                    case 'outdoor':
+                        showScreen('outdoor');
+                        break;
+                    case 'cuisines':
+                        showScreen('cuisines');
+                        break;
+                    case 'categories':
+                        showScreen('categories');
+                        break;
+                    case 'favorites':
+                        showScreen('favorites');
+                        break;
+                    default:
+                        showScreen('home');
+                }
+            }
+            
+            // Проверяем, если приложение установлено как PWA
+            if (window.matchMedia('(display-mode: standalone)').matches) {
+                console.log('Приложение запущено как PWA');
+            }
+        });
+    </script>
+</body>
+</html>

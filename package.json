@@ -1,0 +1,56 @@
+{
+  "name": "1000-recipes-cookbook",
+  "version": "1.0.0",
+  "description": "Более 1000 рецептов для дома и приготовления на открытом огне разных национальностей",
+  "main": "index.html",
+  "scripts": {
+    "start": "serve -s . -p 3000",
+    "dev": "serve -s . -p 3000",
+    "build": "echo 'Build complete!'",
+    "deploy": "echo 'Deploy to hosting service'",
+    "generate-icons": "echo 'Generate PWA icons'",
+    "generate-manifest": "echo 'Generate manifest.json'",
+    "pwa-setup": "npm run generate-icons && npm run generate-manifest"
+  },
+  "keywords": [
+    "recipes",
+    "cooking",
+    "bbq",
+    "outdoor",
+    "international",
+    "cuisine",
+    "food",
+    "grill",
+    "pwa",
+    "web-app"
+  ],
+  "author": "Recipe Master Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/username/1000-recipes-cookbook.git"
+  },
+  "bugs": {
+    "url": "https://github.com/username/1000-recipes-cookbook/issues"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "serve": "^14.0.0"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "pwa": {
+    "name": "1000 Recipes Cookbook",
+    "short_name": "Recipes1000",
+    "description": "Более 1000 рецептов для дома и приготовления на открытом огне",
+    "theme_color": "#D35400",
+    "background_color": "#FFF8F0",
+    "display": "standalone",
+    "orientation": "portrait",
+    "scope": "/",
+    "start_url": "/",
+    "categories": ["food", "lifestyle", "cooking"],
+    "lang": "ru"
+  }
+}
